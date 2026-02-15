@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Marck+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/ornament.css">
+</head>
+<body>
+    <header>
+        <div class="logo">BEC FURNITURE</div>
+        <nav>
+            <ul class="menu">
+                <li class="menu-item products">
+                    <a href="#">услуги</a>
+                    <ul class="dropdown">
+                        <li><a href="http://localhost:5100/">главная</a></li>
+                        <li><a href="#">фасад</a></li>
+                        <li><a href="#">ландшафт</a></li>
+                        <li><a href="#">барельеф</a></li>
+                        <li><a href="#">скульптура</a></li>
+                    </ul>
+                </li>
+                <li class="menu-item"><a href="#">о себе</a></li>
+                <li class="menu-item"><a href="#">Contact</a></li>
+                <li class="menu-item"><a href="#">Cart</a></li>
+            </ul>
+        </nav>
+    </header>
+    <hr class="divider">
+    <div class="container">
+        <div class="images">
+            <img src="/static/ruletka1.jpg" alt="Zoomable" class="zoomable">
+            <img src="/static/ruletka2.png" alt="Zoomable" class="zoomable">
+            <img src="/static/ruletka3.png" alt="Zoomable" class="zoomable">
+            <img src="https://via.placeholder.com/400x300" alt="Zoomable" class="zoomable">
+            <img src="https://via.placeholder.com/400x300" alt="Zoomable" class="zoomable">
+            <img src="https://via.placeholder.com/400x300" alt="Zoomable" class="zoomable">
+            <img src="https://via.placeholder.com/400x300" alt="Zoomable" class="zoomable">
+            <img src="https://via.placeholder.com/400x300" alt="Zoomable" class="zoomable">
+            <img src="https://via.placeholder.com/400x300" alt="Zoomable" class="zoomable">
+            <img src="https://via.placeholder.com/400x300" alt="Zoomable" class="zoomable">
+            <img src="https://via.placeholder.com/400x300" alt="Zoomable" class="zoomable">
+            <img src="https://via.placeholder.com/400x300" alt="Zoomable" class="zoomable">
+        </div>
+
+        <div class="details">
+            <h1>FLOW LITE</h1>
+            <div class="price">₹50,000.00</div>
+            <div class="description">Taxes Included | Free delivery pan-India.<br><br>
+                The lighter, sleeker variant of 'Flow' terminates at rounded extremities, imparting a sense of weightlessness.
+            </div>
+
+            <label for="dimensions">DIMENSIONS</label>
+            <select id="dimensions">
+                <option value="">Select</option>
+                <option value="small">Small</option>
+                <option value="medium">Medium</option>
+                <option value="large">Large</option>
+            </select>
+
+            <label for="color">COLOR</label>
+            <select id="color">
+                <option value="">Select</option>
+                <option value="oak">Oak</option>
+                <option value="walnut">Walnut</option>
+                <option value="black">Black</option>
+            </select>
+
+            <div class="quantity">
+                <button>-</button>
+                <input type="number" value="1" min="1">
+                <button>+</button>
+            </div>
+
+            <button>ADD TO CART</button>
+            <button>BUY NOW</button>
+        </div>
+    </div>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const images = document.querySelectorAll('.images img'); // Выбираем все изображения
+        let overlay; // Переменная для хранения затемненного фона
+
+        images.forEach((image) => {
+            image.addEventListener('click', () => {
+                if (!image.classList.contains('zoomed')) {
+                    // Увеличение изображения
+                    image.classList.add('zoomed');
+
+                    // Добавление затемненного фона
+                    overlay = document.createElement('div');
+                    overlay.classList.add('overlay');
+                    document.body.appendChild(overlay);
+
+                    // Убираем увеличение при клике на фон
+                    overlay.addEventListener('click', () => {
+                        removeZoom(image, overlay);
+                    });
+
+                    // Убираем увеличение при повторном клике на изображение
+                    image.addEventListener('click', function zoomOutHandler() {
+                        removeZoom(image, overlay);
+                        image.removeEventListener('click', zoomOutHandler); // Удаляем обработчик, чтобы избежать дублирования
+                    });
+                }
+            });
+        });
+
+        function removeZoom(image, overlay) {
+            image.classList.remove('zoomed'); // Сброс увеличения
+            if (overlay) {
+                overlay.remove(); // Удаление затемненного фона
+            }
+        }
+    });
+
+    </script>
+</body>
+</html>
